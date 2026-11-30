@@ -1,30 +1,19 @@
-# Portfolio Positioning Notes
+# Portfolio positioning notes
 
-## Recommended repository name
+## GitHub description
 
-`lwgsv-ai-workflow-governance`
+AI-assisted Assetto Corsa coaching workflow with Python validation, catalog-controlled decisions, session state, and telemetry evidence review.
 
-Alternative names:
-- `ai-driver-development-workflow`
-- `domain-ai-coaching-system`
-- `assetto-ai-coaching-governance`
+## Résumé project title
 
-## Best short description for GitHub
+LWGSVA · AI Workflow Governance for Driver Development
 
-AI-assisted driver development workflow using structured intake, CSV state management, validation rules, and human-in-the-loop output governance.
+## Résumé bullet
 
-## Best resume project title
-
-AI Workflow Governance System for Driver Development
-
-## Best resume bullet
-
-Built a Python- and schema-supported AI workflow system using structured intake, CSV state management, validation rules, and telemetry-informed feedback to govern domain-specific AI coaching output.
+Built a Python-supported AI coaching workflow with structured intake, catalog-based validation, and longitudinal session state. Used telemetry replay and regression tests to define where the system could make a diagnosis and where it had to withhold one.
 
 ## Interview framing
 
-This is not a machine learning project. It is a practical AI workflow design and governance project. The point was to make a general-purpose AI useful and reliable inside a narrow, rule-heavy domain.
+I started with a coach that sometimes broke its own rules. I took recurring failures and turned them into specific checks. A GT3 tag could qualify a car for a session, but a verified traffic tag still excluded it. For telemetry, I had a similar decision: the tool could show a gas pulse without claiming who caused it. Shift Precision kept that useful observation, and PedalForce showed when the evidence justified closing an investigation. Both decisions came from looking at what the input could actually tell me.
 
-## Plain-English explanation
-
-I built a system around AI so it could act less like a chatbot and more like a controlled assistant. The project collects structured information, tracks progress, validates outputs, and turns session data into useful coaching feedback.
+See the [walkthrough](SESSION_WALKTHROUGH.md) and the [research cases](../README.md#three-decisions-worth-reading) for examples.

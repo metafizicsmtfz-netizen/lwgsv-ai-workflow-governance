@@ -1,7 +1,7 @@
 {
   "schema_name": "sample_lwgsv_governance_rules",
-  "version": "portfolio_sanitized_v1",
-  "description": "A simplified sample of validation and governance rules used to keep AI output constrained, auditable, and domain-correct.",
+  "version": "portfolio_sanitized_v2",
+  "description": "Illustrative rules for the public walkthrough. The working validator uses additional catalog and value checks.",
   "principles": [
     {
       "name": "fail_closed",
@@ -23,21 +23,21 @@
   "sample_environment_block_schema": {
     "allowed_keys_in_order": [
       "Season",
-      "Hemisphere lock",
-      "Local start time",
+      "Hemisphere lock (Applied or Override applied)",
+      "Local start time (12-hour, H:MM AM or PM)",
       "Weather script and controller",
-      "Static weather",
+      "Static weather (only if static)",
       "PP filter",
       "Initial Grip (%)",
       "Grip Transfer (%)",
       "Grip Randomization (%)",
-      "Lap Gain",
-      "Ambient temp (F)",
-      "Track temp (F)",
+      "Lap Gain (0–3)",
+      "Ambient temp (°F)",
+      "Track temp (°F)",
       "Wind speed (mph)",
       "Wind direction (degrees)",
-      "Tire blankets",
-      "Damage"
+      "Tire blankets (on/off)",
+      "Damage (on/off)"
     ],
     "forbidden_behavior": [
       "Do not invent extra fields.",
@@ -45,7 +45,11 @@
       "Do not switch unit systems.",
       "Do not print internal compatibility groups as user-facing fields."
     ],
-    "failure_behavior": "Reject the generated block and regenerate through validator-controlled logic."
+    "failure_behavior": "Reject the generated block and regenerate through validator-controlled logic.",
+    "conditional_key": {
+      "key": "Static weather (only if static)",
+      "present_when": "The selected weather is static."
+    }
   },
   "sample_session_integrity_states": [
     "COMPLETED_VALID",
@@ -77,12 +81,39 @@
     }
   ],
   "example_validator_pseudocode": [
-    "load schema",
-    "extract generated output keys",
-    "compare keys to allowed_keys_in_order",
-    "if extra keys exist: reject",
-    "if required keys missing: reject",
-    "if units are invalid: reject",
-    "if valid: allow output"
-  ]
+    "Load the required catalogs and schema or abort.",
+    "Derive the expected ordered fields from the selected weather.",
+    "Reject missing, extra, renamed, or out-of-order fields.",
+    "Reject invalid values or units.",
+    "Allow the block after all checks pass."
+  ],
+  "sample_discipline_check": {
+    "discipline_profile": "circuit_gt3",
+    "selection_tier": "PRIMARY",
+    "candidate_tag_examples": [
+      {
+        "kind": "car",
+        "tags": [
+          "gt3",
+          "traffic_vehicle"
+        ],
+        "result": "EXCLUDED"
+      },
+      {
+        "kind": "car",
+        "tags": [
+          "gt3"
+        ],
+        "result": "PRIMARY"
+      },
+      {
+        "kind": "track",
+        "tags": [
+          "circuit"
+        ],
+        "result": "PRIMARY"
+      }
+    ],
+    "selection_order": "Check global exclusions and discipline eligibility before reserving a candidate."
+  }
 }
