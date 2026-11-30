@@ -39,7 +39,7 @@ calibration_p95_pct = 5.50
 provisional_band_pct = 4.00
 
 if calibration_p95_pct >= provisional_band_pct:
- print("RPM alignment: suppressed")
+    print("RPM alignment: suppressed")
 ```
 
 This check illustrates the decision branch. The original event extraction and empirical calibration require the private session inputs. The [verification notes](VERIFICATION.md) record what was checked for publication.
